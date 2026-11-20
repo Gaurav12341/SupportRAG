@@ -1,0 +1,22 @@
+{
+  "name": "supportrag-demo-video",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "tts": "node scripts/tts.mjs && node scripts/master.mjs && node scripts/music.mjs",
+    "capture": "node scripts/capture.mjs",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Demo out/supportrag-demo.mp4 --codec=h264 --crf=18",
+    "master": "node scripts/master.mjs && node scripts/music.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.250",
+    "kokoro-js": "^1.2.1",
+    "lucide-react": "0.468.0",
+    "playwright-core": "1.49.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.250"
+  }
+}

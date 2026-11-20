@@ -5,6 +5,20 @@ Docs: Kubernetes, PostgreSQL, Kafka and GitHub Actions, plus Stack Overflow Q&A 
 
 > **Access levels (public / internal / restricted) and the demo users are SIMULATED** on public docs. The rules and checks are real; the data is not confidential.
 
+## 🎬 Demo video (94 s)
+
+> [!IMPORTANT]
+> ### ▶ [**Watch the 94-second demo**](https://drive.google.com/file/d/1jP8aibHNtsCZzJIvEJXkRS-EFfrQNf46/view?usp=sharing)
+>
+> **What you will see** (about 40% of it is the live app, not slides):
+> - a real question answered with steps that **cite different docs**, with the evidence panel showing what was read and what was cited;
+> - the **same question as a guest and as a signed-in, licensed member**: the guest gets a thin public answer, the member reads the locked official doc;
+> - a question no document answers: **"No documented fix found"** instead of a guess;
+> - how it works in two phases: ingestion (mask secrets, chunk, access levels, embed, Qdrant) and every question (input guard, **hybrid BM25 + vector search with RRF**, **role-based access filter**, cited answer, **claim check**);
+> - what was tested and **kept off** (reranker, query rewrite / HyDE, retry loop) because the numbers did not support them, and the held-out result: **78.9%** accuracy (30/38, 95% CI 63.7-88.9%), 12/12 unanswerable questions refused.
+>
+> Narration is generated locally (Kokoro); captions are burned in, so it works on mute. How the video is built and rebuilt: [Demo video build](#demo-video-build) below and [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
 ## Pipeline
 
 ```
@@ -144,6 +158,10 @@ Then open `http://127.0.0.1:3000`. Sign in as `alice` (member: Kubernetes + Post
 Optional: start LM Studio with `qwen2.5-3b-instruct` as the failsafe writer. Tests: `.venv\Scripts\python -m pytest` (about 16 minutes with Qdrant running) and `cd web && npm test`.
 API: `POST /login` (form) -> token; `POST /ask` with `Authorization: Bearer <token>` and `{"question": ..., "history": [...], "product": ...}`; `GET /documents`, `GET /metrics`; admin only: `GET|POST /admin/users`, `PUT|DELETE /admin/users/{user}/licenses/{product}`, `GET /admin/audit`.
 Free-tier note: the Groq `gpt-oss-120b` bucket allows about 55 answers a day; when it is used up the API answers 503 and the UI says to try later.
+
+## Demo video build
+
+A 94-second motion-graphics walkthrough lives in [`demo-video/`](demo-video/) (Remotion; real footage of the web app as a guest and as a licensed member; local Kokoro narration; background music mixed under it). Rebuild: `cd demo-video && npm install && npm run tts`, then with the stack running `python demo-video/scripts/make_demo_member.py` (adds a throwaway simulated member) and `npm run capture`, then `npm run render` (output `demo-video/out/supportrag-demo.mp4`; needs about 3 GB free memory). Numbers in the video are the ones in the Results section above; the video states that the reranker, query rewrite / HyDE and retry loop are built, tested and **off**.
 
 ## Limitations
 

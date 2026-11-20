@@ -1,0 +1,101 @@
+{
+  "voice": "af_heart",
+  "speed": 1.08,
+  "beats": [
+    {
+      "id": "h1",
+      "scene": "hook",
+      "text": "Most AI support bots guess."
+    },
+    {
+      "id": "h2",
+      "scene": "hook",
+      "text": "This one cites its sources, or says: I don't know."
+    },
+    {
+      "id": "d1",
+      "scene": "demo",
+      "text": "Ask about a real error, and every step is tied to the docs."
+    },
+    {
+      "id": "d2",
+      "scene": "demo",
+      "text": "Not signed in, you only read the public docs."
+    },
+    {
+      "id": "d3",
+      "scene": "demo",
+      "text": "Sign in with a license,"
+    },
+    {
+      "id": "d4",
+      "scene": "demo",
+      "text": "and the same question reads the locked official docs."
+    },
+    {
+      "id": "d5",
+      "scene": "demo",
+      "text": "And when no document can answer, it says so."
+    },
+    {
+      "id": "f1",
+      "scene": "offline",
+      "text": "Phase one, ingestion."
+    },
+    {
+      "id": "f2",
+      "scene": "offline",
+      "text": "Docs are parsed, cleaned and deduplicated, with secrets and personal data masked."
+    },
+    {
+      "id": "f3",
+      "scene": "offline",
+      "text": "Then chunked, tagged with an access level, embedded with B G E small, and stored in Qdrant."
+    },
+    {
+      "id": "o1",
+      "scene": "online",
+      "text": "Phase two, every question."
+    },
+    {
+      "id": "o2",
+      "scene": "online",
+      "text": "A login and an input guard stop prompt injection first."
+    },
+    {
+      "id": "o3",
+      "scene": "online",
+      "text": "Search is hybrid: meaning plus BM25 keywords, merged with reciprocal rank fusion,"
+    },
+    {
+      "id": "o4",
+      "scene": "online",
+      "text": "and filtered by role, so nobody reads documents they're not licensed for."
+    },
+    {
+      "id": "o5",
+      "scene": "online",
+      "text": "I tested a reranker and query rewriting too, and kept them off, because the numbers said so."
+    },
+    {
+      "id": "o6",
+      "scene": "online",
+      "text": "The writer cites its sources, and a claim checker verifies every step. Not supported? Refused."
+    },
+    {
+      "id": "p1",
+      "scene": "proof",
+      "text": "Measured, not claimed."
+    },
+    {
+      "id": "p2",
+      "scene": "proof",
+      "text": "On a held-out test set: seventy-nine percent accuracy, and all twelve unanswerable questions refused."
+    },
+    {
+      "id": "e1",
+      "scene": "end",
+      "text": "I am Gaurav Raj. The code is on GitHub. Let us talk."
+    }
+  ]
+}
