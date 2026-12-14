@@ -523,3 +523,8 @@ All three Groq buckets (120b, 20b, qwen) were used up for the rest of the day by
 - **The video says the reranker, query rewrite / HyDE and the retry loop are OFF, and why.** They are built and A/B tested but the data did not support them (`config.yaml`), so showing them as active features would be false; showing the test is the stronger claim.
 - **Phone legibility:** the footage is a camera move over the recording (zoom 1.3-1.6 on the typing, the answer and the Evidence panel) instead of the whole window at laptop size; burned-in captions; an early name tag (name and role in the first seconds); the end card carries name, LinkedIn and the GitHub link. There is no live-demo link because the app is local-only.
 - **Everything stays inside `demo-video/` (own `node_modules`, `.gitignore`, Playwright's ffmpeg in `.pw/`).** No global installs; no new Python dependency. `npm run tts` (voice + mastering + music bed), `npm run capture` (needs the stack running and the demo member), `npm run render`. Rendering needs about 3 GB free: the first render ran out of memory while the API, LM Studio and Docker were up, so render with `--concurrency=2` and the services stopped.
+
+## README links to the portfolio (2026-12-15)
+- **Chose:** a portfolio link and badges right under the title, a link to the interactive diagram under Pipeline, and an Author section at the end, all pointing to gaurav-raj.in (`#supportrag` for this project).
+- **Why:** more people find the project and the portfolio from search, and readers can reach the demo and the interactive architecture.
+- **Considered:** copying the website's headline numbers into the README. Rejected: they are not in `eval/results/`, and README numbers must come from there.

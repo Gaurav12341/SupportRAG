@@ -1,5 +1,15 @@
 # SupportRAG
 
+**Citation-grounded troubleshooting assistant (RAG) for Kubernetes, PostgreSQL, Kafka and GitHub Actions** · by [Gaurav Raj](https://gaurav-raj.in/), Backend & AI Engineer
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-gaurav--raj.in-0a7cff)](https://gaurav-raj.in/)
+[![Project page](https://img.shields.io/badge/Project%20page-SupportRAG-111)](https://gaurav-raj.in/#work)
+[![Demo video](https://img.shields.io/badge/Demo-94%20s%20video-e63946)](https://drive.google.com/file/d/1jP8aibHNtsCZzJIvEJXkRS-EFfrQNf46/view?usp=sharing)
+
+> 🌐 **See it on my portfolio: [gaurav-raj.in/#work](https://gaurav-raj.in/#work).** It has the demo video, an interactive architecture diagram (click any stage to "break" it and see what fails downstream) and the engineering decisions: what I tried, measured and turned off. More of my backend and AI work (production RAG, agentic PDLC, distributed systems) is at **[gaurav-raj.in](https://gaurav-raj.in/)**.
+
+**Contents:** [Demo video](#-demo-video-94-s) · [Pipeline](#pipeline) · [Results](#results) · [Web app](#the-web-app) · [Run it](#start-everything-with-one-command) · [Limitations](#limitations) · [Data and licenses](#data-and-licenses) · [Author](#author)
+
 A support and troubleshooting assistant. Ask about an error or a symptom and it answers with steps that **cite the docs**; if the docs have no fix it says **"No documented fix found"** instead of guessing.
 Docs: Kubernetes, PostgreSQL, Kafka and GitHub Actions, plus Stack Overflow Q&A as stand-in "tickets". A learning and portfolio project: free tools only, a 4 GB GPU.
 
@@ -30,6 +40,7 @@ ONLINE    7 login (JWT) -> input safety -> rewrite follow-up, detect product
           15 evaluate (test questions, LLM judge)            16 retry loop (built, off: no gain)
 ```
 
+Interactive version of this diagram, with the tried-and-off stages marked: [gaurav-raj.in/#work](https://gaurav-raj.in/#work).
 Stage-by-stage files, inputs and outputs: [`docs/DATAFLOW.md`](docs/DATAFLOW.md). Why each choice: [`docs/DECISIONS.md`](docs/DECISIONS.md). Plain-English notes per stage: [`docs/LEARNING.md`](docs/LEARNING.md). One-page summary: [`docs/INTERVIEW.md`](docs/INTERVIEW.md).
 
 ## Results
@@ -188,3 +199,8 @@ Only public documentation and Stack Overflow Q&A. Test secrets and personal data
 
 Attribution: Kubernetes documentation (c) The Kubernetes Authors; GitHub Docs (c) GitHub, Inc.; Apache Kafka documentation (c) The Apache Software Foundation; PostgreSQL documentation (c) PostgreSQL Global Development Group; Stack Overflow content is contributed by its users under CC BY-SA 4.0.
 Only public docs and test questions are ever sent to Groq; keys live in `.env` (git-ignored), never in the code.
+
+## Author
+
+Built by **Gaurav Raj**, Backend & AI Engineer in Bengaluru.
+Portfolio, other projects and contact: **[gaurav-raj.in](https://gaurav-raj.in/)** · this project: [gaurav-raj.in/#work](https://gaurav-raj.in/#work) · code: [github.com/Gaurav12341/SupportRAG](https://github.com/Gaurav12341/SupportRAG)
